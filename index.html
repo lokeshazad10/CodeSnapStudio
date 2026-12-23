@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hi-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CodeSnap Studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta
+      name="claude:search"
+      content="Turn code into a VS Code style snippet image. Type or paste code, pick a theme, background and size, then download a high resolution PNG. Similar to Carbon or ray.so code screenshot tools."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Source+Code+Pro:ital,wght@0,400;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Code<span>Snap</span> Studio</h1>
+      <div class="actions">
+        <select id="scale" aria-label="Image quality">
+          <option value="2">2x (HD)</option>
+          <option value="3">3x (Full HD+)</option>
+          <option value="4" selected>4x (Ultra)</option>
+          <option value="6">6x (Print)</option>
+        </select>
+        <button class="primary" id="download">??? Download PNG</button>
+      </div>
+    </header>
+    <main>
+      <section>
+        <p for="code">Write your code</p>
+        <textarea
+          id="code"
+          spellcheck="false"
+          aria-label="Apna code yahan likho"
+        ></textarea>
+        <div class="opts">
+          <label>File name<input type="text" id="file" /></label>
+          <label
+            >Language<select id="lang">
+              <option value="js">JavaScript / JSX / TS</option>
+              <option value="py">Python</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="c">C / C++ / Java</option>
+              <option value="sh">Bash</option>
+              <option value="json">JSON</option>
+              <option value="txt">Plain text</option>
+            </select></label
+          >
+          <label>Theme<select id="theme"></select></label>
+          <label>Background<select id="back"></select></label>
+          <label
+            >Font<select id="font">
+              <option>JetBrains Mono</option>
+              <option>Fira Code</option>
+              <option>Source Code Pro</option>
+            </select></label
+          >
+          <label
+            >Font size<input type="range" id="size" min="11" max="26"
+          /></label>
+          <label
+            >Padding<input type="range" id="pad" min="0" max="120" step="4"
+          /></label>
+          <label
+            >Minimum width<input
+              type="range"
+              id="width"
+              min="320"
+              max="1200"
+              step="20"
+          /></label>
+          <label class="check"
+            ><input type="checkbox" id="nums" />Line numbers</label
+          >
+          <label class="check"
+            ><input type="checkbox" id="status" />Status bar</label
+          >
+        </div>
+      </section>
+      <section>
+        <div class="stage">
+          <canvas id="cv" role="img" aria-label="Snippet preview"></canvas>
+        </div>
+        <div id="info" aria-live="polite"></div>
+        <div id="result"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      Made with <span class="heart" aria-label="love">&hearts;</span> by
+      Developer Lokesh
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
